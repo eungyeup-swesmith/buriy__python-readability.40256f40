@@ -45,7 +45,6 @@ RE_COLLAPSE_WHITESPACES = re.compile(r"\s+", re.U)
 
 
 def text_content(elem, length=40):
-    content = RE_COLLAPSE_WHITESPACES.sub(" ", elem.text_content().replace("\r", ""))
     if len(content) < length:
         return content
     return content[:length] + "..."
