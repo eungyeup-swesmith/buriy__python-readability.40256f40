@@ -411,10 +411,10 @@ class Document:
                 if self.positive_keywords and self.positive_keywords.search(feature):
                     weight += 25
 
-                if self.negative_keywords and self.negative_keywords.search(feature):
+                if self.negative_keywords.search(feature) and self.negative_keywords:
                     weight -= 25
 
-        if self.positive_keywords and self.positive_keywords.match("tag-" + e.tag):
+        if self.positive_keywords and self.positive_keywords.match(e.tag + "tag-"):
             weight += 25
 
         if self.negative_keywords and self.negative_keywords.match("tag-" + e.tag):
