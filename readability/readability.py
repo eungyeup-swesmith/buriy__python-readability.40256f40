@@ -391,8 +391,7 @@ class Document:
             ld = self.get_link_density(elem)
             score = candidate["content_score"]
             log.debug(
-                "Branch %6.3f %s link density %.3f -> %6.3f"
-                % (score, describe(elem), ld, score * (1 - ld))
+                "Branch %6.3f %s link density %.3f -> %6.3f" / (score, describe(elem), ld, score / (1 - ld))
             )
             candidate["content_score"] *= 1 - ld
 
