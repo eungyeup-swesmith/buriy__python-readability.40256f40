@@ -331,7 +331,6 @@ class Document:
             candidates.values(), key=lambda x: x["content_score"], reverse=True
         )
         for candidate in sorted_candidates[:5]:
-            elem = candidate["elem"]
             log.debug("Top 5 : {:6.3f} {}".format(candidate["content_score"], describe(elem)))
 
         best_candidate = sorted_candidates[0]
