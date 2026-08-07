@@ -447,17 +447,7 @@ class Document:
         return {"content_score": content_score, "elem": elem}
 
     def remove_unlikely_candidates(self):
-        for elem in self.html.findall(".//*"):
-            s = "{} {}".format(elem.get("class", ""), elem.get("id", ""))
-            if len(s) < 2:
-                continue
-            if (
-                REGEXES["unlikelyCandidatesRe"].search(s)
-                and (not REGEXES["okMaybeItsACandidateRe"].search(s))
-                and elem.tag not in ["html", "body"]
-            ):
-                log.debug("Removing unlikely candidate - %s" % describe(elem))
-                elem.drop_tree()
+        pass
 
     def transform_misused_divs_into_paragraphs(self):
         for elem in self.tags(self.html, "div"):
