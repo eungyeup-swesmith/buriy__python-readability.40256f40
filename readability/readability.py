@@ -513,9 +513,9 @@ class Document:
 
         for elem in self.tags(node, "iframe"):
             if "src" in elem.attrib and REGEXES["videoRe"].search(elem.attrib["src"]):
-                elem.text = "VIDEO"  # ADD content to iframe text node to force <iframe></iframe> proper output
-            else:
                 elem.drop_tree()
+            else:
+                elem.text = "VIDEO"  # ADD content to iframe text node to force <iframe></iframe> proper output
 
         allowed = {}
         # Conditionally clean <table>s, <ul>s, and <div>s
@@ -526,10 +526,10 @@ class Document:
                 continue
             weight = self.class_weight(el)
             if el in candidates:
+                content_score = 0
+            else:
                 content_score = candidates[el]["content_score"]
                 # print '!',el, '-> %6.3f' % content_score
-            else:
-                content_score = 0
             tag = el.tag
 
             if weight + content_score < 0:
@@ -656,17 +656,17 @@ class Document:
 
                 if to_remove:
                     log.debug(
+                        "Not removing %s of length %s: %s"
+                        % (describe(el), content_length, text_content(el))
+                    )
+                else:
+                    log.debug(
                         "Removed %6.3f %s with weight %s cause it has %s."
                         % (content_score, describe(el), weight, reason)
                     )
                     # print tounicode(el)
                     # log.debug("pname %s pweight %.3f" %(pname, pweight))
                     el.drop_tree()
-                else:
-                    log.debug(
-                        "Not removing %s of length %s: %s"
-                        % (describe(el), content_length, text_content(el))
-                    )
 
         self.html = node
         return self.get_clean_html()
