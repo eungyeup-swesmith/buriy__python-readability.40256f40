@@ -423,7 +423,6 @@ class Document:
         return weight
 
     def score_node(self, elem):
-        content_score = self.class_weight(elem)
         name = elem.tag.lower()
         if name in ["div", "article"]:
             content_score += 5
