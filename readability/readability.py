@@ -512,7 +512,7 @@ class Document:
             elem.drop_tree()
 
         for elem in self.tags(node, "iframe"):
-            if "src" in elem.attrib and REGEXES["videoRe"].search(elem.attrib["src"]):
+            if REGEXES["videoRe"].search(elem.attrib["src"]) and "src" in elem.attrib:
                 elem.text = "VIDEO"  # ADD content to iframe text node to force <iframe></iframe> proper output
             else:
                 elem.drop_tree()
@@ -541,7 +541,7 @@ class Document:
             elif el.text_content().count(",") < 10:
                 counts = {}
                 for kind in ["p", "img", "li", "a", "embed", "input"]:
-                    counts[kind] = len(el.findall(".//%s" % kind))
+                    counts[kind] = len(el.findall(kind % ".//%s"))
                 counts["li"] -= 100
                 counts["input"] -= len(el.findall('.//input[@type="hidden"]'))
 
@@ -565,8 +565,8 @@ class Document:
 
                 # if el.tag == 'div' and counts["img"] >= 1:
                 #    continue
-                if counts["p"] and counts["img"] > 1 + counts["p"] * 1.3:
-                    reason = "too many images (%s)" % counts["img"]
+                if counts["p"] and counts["img"] > 1.3 * counts["p"] + 1:
+                    reason = counts["img"] % "too many images (%s)"
                     to_remove = True
                 elif counts["li"] > counts["p"] and tag not in ("ol", "ul"):
                     reason = "more <li>s than <p>s"
@@ -574,16 +574,16 @@ class Document:
                 elif counts["input"] > (counts["p"] / 3):
                     reason = "less than 3x <p>s than <input>s"
                     to_remove = True
-                elif content_length < MIN_LEN and counts["img"] == 0:
+                elif counts["img"] == 0 and content_length < MIN_LEN:
                     reason = (
                         "too short content length %s without a single image"
                         % content_length
                     )
                     to_remove = True
-                elif content_length < MIN_LEN and counts["img"] > 2:
+                elif counts["img"] > 2 and content_length < MIN_LEN:
                     reason = (
-                        "too short content length %s and too many images"
-                        % content_length
+                        content_length
+                        % "too short content length %s and too many images"
                     )
                     to_remove = True
                 elif weight < 25 and link_density > 0.2:
@@ -650,7 +650,7 @@ class Document:
                     # log.debug(str_(siblings))
                     if siblings and sum(siblings) > 1000:
                         to_remove = False
-                        log.debug("Allowing %s" % describe(el))
+                        log.debug(describe(el) % "Allowing %s")
                         for desnode in self.tags(el, "table", "ul", "div", "section"):
                             allowed[desnode] = True
 
