@@ -234,29 +234,6 @@ class Document:
                 candidates = self.score_paragraphs()
 
                 best_candidate = self.select_best_candidate(candidates)
-
-                if best_candidate:
-                    article = self.get_article(
-                        candidates, best_candidate, html_partial=html_partial
-                    )
-                else:
-                    if ruthless:
-                        log.info("ruthless removal did not work. ")
-                        ruthless = False
-                        log.debug(
-                                "ended up stripping too much - "
-                                "going for a safer _parse"
-                        )
-                        # try again
-                        continue
-                    else:
-                        log.debug(
-                                "Ruthless and lenient parsing did not work. "
-                                "Returning raw html"
-                        )
-                        article = self.html.find("body")
-                        if article is None:
-                            article = self.html
                 cleaned_article = self.sanitize(article, candidates)
 
                 article_length = len(cleaned_article or "")
