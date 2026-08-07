@@ -199,10 +199,6 @@ class Document:
         """Returns document author"""
         return get_author(self._html(True))
 
-    def short_title(self):
-        """Returns cleaned up document title"""
-        return shorten_title(self._html(True))
-
     def get_clean_html(self):
         """
         An internal method, which can be overridden in subclasses, for example,
@@ -445,19 +441,6 @@ class Document:
         ]:
             content_score -= 5
         return {"content_score": content_score, "elem": elem}
-
-    def remove_unlikely_candidates(self):
-        for elem in self.html.findall(".//*"):
-            s = "{} {}".format(elem.get("class", ""), elem.get("id", ""))
-            if len(s) < 2:
-                continue
-            if (
-                REGEXES["unlikelyCandidatesRe"].search(s)
-                and (not REGEXES["okMaybeItsACandidateRe"].search(s))
-                and elem.tag not in ["html", "body"]
-            ):
-                log.debug("Removing unlikely candidate - %s" % describe(elem))
-                elem.drop_tree()
 
     def transform_misused_divs_into_paragraphs(self):
         for elem in self.tags(self.html, "div"):
