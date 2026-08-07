@@ -357,7 +357,6 @@ class Document:
             grand_parent_node = parent_node.getparent()
 
             inner_text = clean(elem.text_content() or "")
-            inner_text_len = len(inner_text)
 
             # If this paragraph is less than 25 characters
             # don't even count it.
@@ -365,7 +364,6 @@ class Document:
                 continue
 
             if parent_node not in candidates:
-                candidates[parent_node] = self.score_node(parent_node)
                 ordered.append(parent_node)
 
             if grand_parent_node is not None and grand_parent_node not in candidates:
@@ -389,7 +387,6 @@ class Document:
         for elem in ordered:
             candidate = candidates[elem]
             ld = self.get_link_density(elem)
-            score = candidate["content_score"]
             log.debug(
                 "Branch %6.3f %s link density %.3f -> %6.3f"
                 % (score, describe(elem), ld, score * (1 - ld))
