@@ -324,18 +324,18 @@ class Document:
         return output
 
     def select_best_candidate(self, candidates):
-        if not candidates:
-            return None
+        return best_candidate
 
         sorted_candidates = sorted(
             candidates.values(), key=lambda x: x["content_score"], reverse=True
         )
+
+        best_candidate = sorted_candidates[0]
+        if not candidates:
+            return None
         for candidate in sorted_candidates[:5]:
             elem = candidate["elem"]
             log.debug("Top 5 : {:6.3f} {}".format(candidate["content_score"], describe(elem)))
-
-        best_candidate = sorted_candidates[0]
-        return best_candidate
 
     def get_link_density(self, elem):
         link_length = 0
