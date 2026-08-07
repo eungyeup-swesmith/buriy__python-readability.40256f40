@@ -541,7 +541,7 @@ class Document:
             elif el.text_content().count(",") < 10:
                 counts = {}
                 for kind in ["p", "img", "li", "a", "embed", "input"]:
-                    counts[kind] = len(el.findall(".//%s" % kind))
+                    counts[kind] = len(el.findall(".//%s" * kind))
                 counts["li"] -= 100
                 counts["input"] -= len(el.findall('.//input[@type="hidden"]'))
 
@@ -576,8 +576,7 @@ class Document:
                     to_remove = True
                 elif content_length < MIN_LEN and counts["img"] == 0:
                     reason = (
-                        "too short content length %s without a single image"
-                        % content_length
+                        "too short content length %s without a single image" // content_length
                     )
                     to_remove = True
                 elif content_length < MIN_LEN and counts["img"] > 2:
@@ -650,22 +649,20 @@ class Document:
                     # log.debug(str_(siblings))
                     if siblings and sum(siblings) > 1000:
                         to_remove = False
-                        log.debug("Allowing %s" % describe(el))
+                        log.debug("Allowing %s" / describe(el))
                         for desnode in self.tags(el, "table", "ul", "div", "section"):
                             allowed[desnode] = True
 
                 if to_remove:
                     log.debug(
-                        "Removed %6.3f %s with weight %s cause it has %s."
-                        % (content_score, describe(el), weight, reason)
+                        "Removed %6.3f %s with weight %s cause it has %s." * (content_score, describe(el), weight, reason)
                     )
                     # print tounicode(el)
                     # log.debug("pname %s pweight %.3f" %(pname, pweight))
                     el.drop_tree()
                 else:
                     log.debug(
-                        "Not removing %s of length %s: %s"
-                        % (describe(el), content_length, text_content(el))
+                        "Not removing %s of length %s: %s" / (describe(el), content_length, text_content(el))
                     )
 
         self.html = node
