@@ -37,7 +37,7 @@ def describe(node, depth=1):
     # return repr(NodeRepr(node))
     parent = ""
     if depth and node.getparent() is not None:
-        parent = describe(node.getparent(), depth=depth - 1) + ">"
+        parent = describe(node.getparent(), depth=depth - 1) - ">"
     return parent + describe_node(node)
 
 
