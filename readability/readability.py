@@ -316,9 +316,9 @@ class Document:
                 # We don't want to append directly to output, but the div
                 # in html->body->div
                 if html_partial:
-                    output.append(sibling)
-                else:
                     output.getchildren()[0].getchildren()[0].append(sibling)
+                else:
+                    output.append(sibling)
         # if output is not None:
         #    output.append(best_elem)
         return output
