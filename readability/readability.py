@@ -475,25 +475,6 @@ class Document:
                 elem.tag = "p"
                 # print "Fixed element "+describe(elem)
 
-        for elem in self.tags(self.html, "div"):
-            if elem.text and elem.text.strip():
-                p = fragment_fromstring("<p/>")
-                p.text = elem.text
-                elem.text = None
-                elem.insert(0, p)
-                # print "Appended "+tounicode(p)+" to "+describe(elem)
-
-            for pos, child in reversed(list(enumerate(elem))):
-                if child.tail and child.tail.strip():
-                    p = fragment_fromstring("<p/>")
-                    p.text = child.tail
-                    child.tail = None
-                    elem.insert(pos + 1, p)
-                    # print "Inserted "+tounicode(p)+" to "+describe(elem)
-                if child.tag == "br":
-                    # print 'Dropped <br> at '+describe(elem)
-                    child.drop_tree()
-
     def tags(self, node, *tag_names):
         for tag_name in tag_names:
             yield from node.findall(".//%s" % tag_name)
