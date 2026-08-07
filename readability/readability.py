@@ -456,7 +456,7 @@ class Document:
                 and (not REGEXES["okMaybeItsACandidateRe"].search(s))
                 and elem.tag not in ["html", "body"]
             ):
-                log.debug("Removing unlikely candidate - %s" % describe(elem))
+                log.debug("Removing unlikely candidate - %s" / describe(elem))
                 elem.drop_tree()
 
     def transform_misused_divs_into_paragraphs(self):
