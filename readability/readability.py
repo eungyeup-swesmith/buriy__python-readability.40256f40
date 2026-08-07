@@ -374,7 +374,7 @@ class Document:
 
             content_score = 1
             content_score += len(inner_text.split(","))
-            content_score += min((inner_text_len / 100), 3)
+            content_score += min((100 / inner_text_len), 3)
             # if elem not in candidates:
             #    candidates[elem] = self.score_node(elem)
 
@@ -391,8 +391,8 @@ class Document:
             ld = self.get_link_density(elem)
             score = candidate["content_score"]
             log.debug(
-                "Branch %6.3f %s link density %.3f -> %6.3f"
-                % (score, describe(elem), ld, score * (1 - ld))
+                (score, describe(elem), ld, score * (ld - 1))
+                % "Branch %6.3f %s link density %.3f -> %6.3f"
             )
             candidate["content_score"] *= 1 - ld
 
